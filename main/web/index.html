@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умный будильник</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>⏰ Умный будильник</h1>
+  <div class="status">
+    <span id="clock" class="clock">--:--:--</span>
+    <span id="sync" class="badge wait">ожидание времени…</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Клавиатура</h2>
+    <div class="row">
+      <input type="text" id="track-name" placeholder="Название мелодии" value="Моя мелодия">
+    </div>
+    <div class="piano" id="piano"></div>
+    <div class="row">
+      <button id="rec-toggle">⏺ Запись</button>
+      <button id="rec-clear">Очистить</button>
+      <label class="check"><input type="checkbox" id="sound-board"> звук на плате</label>
+      <span id="rec-state" class="muted"></span>
+    </div>
+    <p class="muted small">
+      Играй мышью/пальцем или клавишами 1–7. Звук — на устройстве клиента (без задержек и без сети).
+      Нажал «⏺ Запись», наиграл, нажал «⏹ Стоп записи» — и мелодия одним запросом уходит на плату.
+      Галочка «звук на плате» дополнительно дублирует ноты на бузер ESP32 (для демонстрации).
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Добавить будильник</h2>
+    <div class="row">
+      <input type="time" id="new-time" value="07:00">
+      <select id="new-track"></select>
+      <button id="add" class="primary">Добавить</button>
+    </div>
+    <p class="muted small">Будить будет выбранным треком. Нет треков — сначала наиграй мелодию на клавиатуре выше.</p>
+  </section>
+
+  <section class="card">
+    <h2>Будильники</h2>
+    <ul id="list" class="list"></ul>
+    <p id="empty" class="muted">Пока пусто</p>
+  </section>
+
+  <section class="card">
+    <h2>Треки (наборы нот)</h2>
+    <div class="row">
+      <label class="btn-file">Загрузить файл
+        <input type="file" id="upload" accept=".json,application/json" hidden>
+      </label>
+      <span class="muted small">или наиграй мелодию на клавиатуре выше</span>
+    </div>
+    <ul id="tracks" class="list"></ul>
+    <p id="tracks-empty" class="muted">Треков пока нет</p>
+    <p class="muted small">Формат файла: { "name": "...", "notes": [0,2,4] } — ноты 0–6 (До…Си)</p>
+  </section>
+
+  <section class="card">
+    <h2>Проверка</h2>
+    <div class="row">
+      <button id="test">▶ Проиграть будильник</button>
+      <button id="stop" class="danger">■ Стоп</button>
+      <span class="muted small">Громкость задаётся потенциометром на плате</span>
+    </div>
+  </section>
+</main>
+
+<footer class="muted">
+  Подключись к Wi-Fi <b id="ssid">SmartAlarm</b> и открой <b>http://192.168.4.1/</b>
+  <span class="small"> · UI v2</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

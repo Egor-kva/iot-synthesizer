@@ -1,0 +1,10 @@
+# Физический размер флеша платы
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Своя таблица разделов (приложению отдаём 2 МБ под Wi-Fi + HTTP)
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Запасы стека под сетевое окружение
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_ESP_SYSTEM_EVENT_TASK_STACK_SIZE=4096

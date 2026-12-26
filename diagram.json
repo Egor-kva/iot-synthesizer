@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "author": "Student",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": -4.76,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 182.4,
+      "left": 115.2,
+      "rotate": 180,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": -126.1,
+      "left": -249.8,
+      "rotate": 270,
+      "attrs": { "value": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 301,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 243.4,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "2" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": 195.4,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "3" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": 147.4,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "4" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn5",
+      "top": 70.6,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "5" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn6",
+      "top": 13,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "6" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn7",
+      "top": -44.6,
+      "left": -259,
+      "rotate": 180,
+      "attrs": { "color": "green", "key": "7" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_rec",
+      "top": 140.6,
+      "left": 268.8,
+      "attrs": { "color": "red", "key": "q" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_play",
+      "top": 73.4,
+      "left": 268.8,
+      "attrs": { "color": "blue", "key": "w" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_clear",
+      "top": 15.8,
+      "left": 268.8,
+      "attrs": { "color": "black", "key": "e" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:4", "bz1:1", "green", [] ],
+    [ "esp:GND.1", "bz1:2", "black", [ "h-95.85", "v-172.8", "h249.6", "v201.6" ] ],
+    [ "esp:3V3", "pot1:VCC", "red", [ "h-100.61", "v-127.9" ] ],
+    [ "esp:GND.1", "pot1:GND", "black", [ "h-115.05", "v-232.7" ] ],
+    [ "esp:32", "pot1:SIG", "green", [ "h-110.21", "v-175.5" ] ],
+    [ "esp:GND.1", "btn1:1.l", "black", [ "h-95.85", "v182.4" ] ],
+    [ "esp:GND.1", "btn2:1.l", "black", [ "h-115.05", "v124.8" ] ],
+    [ "esp:GND.1", "btn3:1.l", "black", [ "h-124.65", "v76.8" ] ],
+    [ "esp:GND.1", "btn4:1.l", "black", [ "h-134.25", "v28.8" ] ],
+    [ "esp:GND.1", "btn6:1.l", "black", [ "h-134.25", "v-105.6" ] ],
+    [ "esp:GND.1", "btn7:1.l", "black", [ "h-124.65", "v-163.2" ] ],
+    [ "esp:GND.1", "btn_rec:1.l", "black", [ "h-95.85", "v-172.8", "h326.4", "v172.8" ] ],
+    [ "esp:GND.1", "btn_play:1.l", "black", [ "h-95.85", "v-172.8", "h326.4", "v105.6" ] ],
+    [ "esp:GND.1", "btn_clear:1.l", "black", [ "h-95.85", "v-172.8", "h326.4", "v48" ] ],
+    [ "esp:13", "btn1:2.l", "green", [ "h-100.61", "v153.6", "h-96" ] ],
+    [ "esp:12", "btn2:2.l", "green", [ "h-119.81", "v115.4" ] ],
+    [ "esp:14", "btn3:2.l", "green", [ "h-129.41", "v77" ] ],
+    [ "esp:27", "btn4:2.l", "green", [ "h-139.01", "v38.6" ] ],
+    [ "esp:26", "btn5:2.l", "green", [ "h-139.01", "v-19" ] ],
+    [ "esp:25", "btn6:2.l", "green", [ "h-129.41", "v-67" ] ],
+    [ "esp:33", "btn7:2.l", "green", [ "h-119.81", "v-115" ] ],
+    [ "esp:15", "btn_rec:2.l", "green", [] ],
+    [ "esp:18", "btn_play:2.l", "green", [ "h273.64" ] ],
+    [ "esp:19", "btn_clear:2.l", "green", [ "h72.04", "h28.8", "v-48.2" ] ],
+    [ "btn5:1.l", "esp:GND.1", "black", [ "h48", "v48" ] ]
+  ],
+  "dependencies": {}
+}
